@@ -443,7 +443,7 @@ ORDER BY
 #### Extend FS (without lvm)
 ```bash
 echo 1 > /sys/block/sdb/device/rescan
-sudo xfs_growfs /mnt/sdb
+sudo xfs_growfs /mnt/data
 ```
 #### Test connection unlimited cycle
 ```bash
