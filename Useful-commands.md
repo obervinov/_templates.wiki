@@ -440,6 +440,11 @@ ORDER BY
     indexname; 
 ```
 ### Others
+#### Extend FS (without lvm)
+```bash
+echo 1 > /sys/block/sdb/device/rescan
+sudo xfs_growfs /mnt/sdb
+```
 #### Test connection unlimited cycle
 ```bash
 while true; do curl -so L /dev/null https://example.com/somfile.json -w '%{time_total}';echo; done
