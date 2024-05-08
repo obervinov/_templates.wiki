@@ -471,3 +471,8 @@ curl -H "Content-Type: application/json" localhost:9200/_cat/health
 sudo mdadm --create --verbose /dev/md3 --level=1 --raid-devices=2 /dev/sdc /dev/sdd
 sudo mkfs.ext4 -F /dev/md3
 ```
+
+# Checking the stability of the connection to the specified resources
+```bash
+while true; do curl -L -s -o /dev/null -w "%{http_code}" https://google.com/ && echo "\n" && curl -L -s -o /dev/null -w "%{http_code}" https://amazone.com/ && echo "\n" && curl -L -s -o /dev/null -w "%{http_code}" https://www.google.com/ && echo "\n" && curl -L -s -o /dev/null -w "%{http_code}" https://s3.amazone.com/ && echo "\n" && sleep 5; done
+```
