@@ -476,3 +476,14 @@ sudo mkfs.ext4 -F /dev/md3
 ```bash
 while true; do curl -L -s -o /dev/null -w "%{http_code}" https://google.com/ && echo "\n" && curl -L -s -o /dev/null -w "%{http_code}" https://amazone.com/ && echo "\n" && curl -L -s -o /dev/null -w "%{http_code}" https://www.google.com/ && echo "\n" && curl -L -s -o /dev/null -w "%{http_code}" https://s3.amazone.com/ && echo "\n" && sleep 5; done
 ```
+
+# Output of statistics on feeds in namespace to csv file
+```bash
+export NAMESPACE=default
+echo "pod_name,container_name,request_cpu,request_memory,limit_cpu,limit_memory" > pod_resources.csv && kubectl -n $NAMESPACE get pods -o json | jq -r '.items[] | .metadata.name as $pod | .spec.containers[] | [$pod, .name, .resources.requests.cpu, .resources.requests.memory, .resources.limits.cpu, .resources.limits.memory] | @csv' >> pod_resources.csv
+```
+
+# Checking the current docker hub limits
+```bash
+curl --head -H "Authorization: Bearer $(curl "https://auth.docker.io/token?service=registry.docker.io&scope=repository:ratelimitpreview/test:pull" | jq -r .token)" https://registry-1.docker.io/v2/ratelimitpreview/test/manifests/latest
+```
