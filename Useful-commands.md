@@ -487,3 +487,6 @@ echo "pod_name,container_name,request_cpu,request_memory,limit_cpu,limit_memory"
 ```bash
 curl --head -H "Authorization: Bearer $(curl "https://auth.docker.io/token?service=registry.docker.io&scope=repository:ratelimitpreview/test:pull" | jq -r .token)" https://registry-1.docker.io/v2/ratelimitpreview/test/manifests/latest
 ```
+
+# Output yaml from configmap in a readable format
+kubectl -n <namespace> get cm <configMap> -o jsonpath='{.data.<key>}' | sed 's/\\n/\n/g' | sed 's/\\"/"/g'
