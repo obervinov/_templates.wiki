@@ -230,6 +230,11 @@ CI_DEBUG_TRACE: true
 ```
 
 ### Kubernetes
+#### Show all host-ports of pods (host-network)
+```bash
+kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostNetwork == true) | "\(.metadata.namespace)/\(.metadata.name): \(.spec.containers[].ports // [] | map("\(.containerPort)") | join(", "))"'
+
+``` 
 #### Switch context for multiple clusters in single config
 ```bash
 kubectl config use-context kubernetes-admin@kubernetes1
