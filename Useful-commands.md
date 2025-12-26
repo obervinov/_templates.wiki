@@ -1,3 +1,41 @@
+### ClickHouse
+#### Testing cluster
+```bash
+# ClickHouse cluster variables
+CH_USER=<username>
+CH_PASSWORD=<password>
+CH_HOST=<clickhouse_host>
+CH_PORT=9000
+
+# Check ClickHouse connection
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT 1;"
+
+# MergeTree and replication
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "CREATE TABLE test ON CLUSTER default (id UInt64, name String) ENGINE = ReplicatedMergeTree('/clickhouse/tables/{shard}/test', '{replica}') ORDER BY id;"
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT database, table, is_leader, total_replicas, active_replicas FROM system.replicas FORMAT PrettyCompact"
+
+# ZooKeeper/Keeper
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT name, value, path FROM system.zookeeper WHERE path = '/' LIMIT 10 FORMAT PrettyCompact"
+
+# Current metrics
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT metric, value FROM system.metrics WHERE metric IN ('Query', 'Merge', 'ReplicatedFetch', 'ZooKeeperSession') FORMAT PrettyCompact"
+
+# Stuck mutations
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT database, table, mutation_id, command, is_done FROM system.mutations WHERE NOT is_done FORMAT PrettyCompact"
+
+# Active merges
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT database, table, elapsed, progress FROM system.merges FORMAT PrettyCompact"
+
+# Cluster status
+clickhouse-client --host $CH_HOST --port $CH_PORT --user $CH_USER --password $CH_PASSWORD --query "SELECT host_name, port, errors_count, estimated_recovery_time FROM system.clusters FORMAT PrettyCompact"
+
+# 1. HTTP health endpoint
+curl -s "http://$CH_HOST:8123/ping"
+
+# 2. Check replicas status via HTTP
+curl -s "http://$CH_HOST:8123/replicas_status"
+```
+
 ### Vault
 #### Setup environment
 ```bash
